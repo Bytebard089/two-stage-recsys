@@ -1,0 +1,46 @@
+[project]
+name = "two-stage-recsys"
+version = "0.1.0"
+description = "Which 10 of 25,612 products should a shopper see? A two-stage recommender on Amazon Reviews 2023 (Video Games)."
+authors = [
+    { name = "Isha Tomar", email = "186615816+Bytebard089@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+    "duckdb>=2.0.1",
+    "implicit>=0.7.3",
+    "lightgbm>=4.7.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.18.1",
+    "sentence-transformers>=6.3.0",
+    "streamlit>=1.67.0",
+    "torch>=2.15.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Prose inside HTML strings reads better unwrapped.
+"app/streamlit_app.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
