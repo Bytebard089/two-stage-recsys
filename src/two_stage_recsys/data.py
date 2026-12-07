@@ -7,10 +7,14 @@ treated as a purchase signal (implicit feedback); the star rating is not used as
 
 from __future__ import annotations
 
+import ast
+import json
 import urllib.request
+from dataclasses import dataclass
 from pathlib import Path
 
 import duckdb
+import numpy as np
 import pandas as pd
 
 BASE = "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023"
@@ -54,3 +58,101 @@ def interactions(con: duckdb.DuckDBPyConnection | None = None) -> pd.DataFrame:
     df = pd.concat(parts, ignore_index=True)
     df["history"] = df["history"].str.split()
     return df.sort_values(["ts", "user_id"], kind="mergesort").reset_index(drop=True)
+
+
+def _listish(value) -> list:
+    if value is None:
+        return []
+    if isinstance(value, list):
+        return value
+    try:
+        out = ast.literal_eval(value)
+        return out if isinstance(out, list) else [str(out)]
+    except (ValueError, SyntaxError):
+        return [str(value)]
+
+
+def _price(value) -> float:
+    try:
+        return float(str(value).replace("$", "").replace(",", ""))
+    except ValueError:
+        return float("nan")
+
+
+def item_text(row: dict) -> str:
+    """Title, brand and categories first, then a little description: what a shopper reads first."""
+    cats = [c for c in _listish(row.get("categories")) if c != "Video Games"]
+    features = _listish(row.get("features"))[:3]
+    description = " ".join(_listish(row.get("description")))[:400]
+    parts = [row.get("title") or "", f"by {row['store']}" if row.get("store") else "", " / ".join(cats)]
+    parts += features + [description]
+    return ". ".join(p.strip() for p in parts if p and p.strip())[:1200]
+
+
+def catalogue(item_ids: set[str]) -> pd.DataFrame:
+    """Metadata for every item that appears in any split or history, in a fixed order."""
+    import gzip
+
+    rows = []
+    with gzip.open(raw_path("meta"), "rt") as fh:
+        for line in fh:
+            d = json.loads(line)
+            if d["parent_asin"] in item_ids:
+                cats = [c for c in _listish(d.get("categories")) if c != "Video Games"]
+                rows.append(
+                    {
+                        "item": d["parent_asin"],
+                        "title": d.get("title") or d["parent_asin"],
+                        "store": d.get("store") or "",
+                        "category": cats[-1] if cats else "",
+                        "price": _price(d.get("price")),
+                        "text": item_text(d),
+                    }
+                )
+    cat = pd.DataFrame(rows)
+    missing = item_ids - set(cat["item"])
+    if missing:  # items with no metadata still need a row so their index exists
+        cat = pd.concat(
+            [
+                cat,
+                pd.DataFrame(
+                    {
+                        "item": sorted(missing),
+                        "title": sorted(missing),
+                        "store": "",
+                        "category": "",
+                        "price": np.nan,
+                        "text": sorted(missing),
+                    }
+                ),
+            ],
+            ignore_index=True,
+        )
+    return cat.sort_values("item").reset_index(drop=True)
+
+
+@dataclass
+class Queries:
+    """One row per shopper in a period: what they had bought before it, and what they bought in it."""
+
+    users: list[str]
+    history: list[list[str]]  # items before the period, oldest first
+    targets: list[set[str]]  # items bought during the period and not already in history
+
+
+def period_queries(df: pd.DataFrame, split: str) -> Queries:
+    rows = df[df["split"] == split]
+    first = rows.groupby("user_id", sort=False).head(1)
+    targets = rows.groupby("user_id")["item"].agg(set)
+    users, history, target_sets = [], [], []
+    for user, hist in zip(first["user_id"], first["history"], strict=True):
+        t = targets[user] - set(hist)
+        if t:
+            users.append(user)
+            history.append(list(hist))
+            target_sets.append(t)
+    return Queries(users, history, target_sets)
+
+
+def period_start(df: pd.DataFrame, split: str) -> int:
+    return int(df.loc[df["split"] == split, "ts"].min())
