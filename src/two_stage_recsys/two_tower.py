@@ -29,8 +29,9 @@ class Config:
     history_len: int = 50
     temperature: float = 0.05
     id_dropout: float = 0.5
+    logq_weight: float = 0.5  # 1 = full popularity correction, 0 = none; tuned on validation
     batch_size: int = 1024
-    epochs: int = 3
+    epochs: int = 8
     lr: float = 2e-3
     weight_decay: float = 1e-5
     seed: int = 0
@@ -136,7 +137,7 @@ def train(
             t = torch.as_tensor(target[b], device=dev)
             u = model.encode_users(h)
             v = model.encode_items(t)
-            logits = u @ v.T / cfg.temperature - log_q[t][None, :]
+            logits = u @ v.T / cfg.temperature - cfg.logq_weight * log_q[t][None, :]
             # The same game can be the target of two shoppers in a batch; it is not a negative for either.
             same = (t[None, :] == t[:, None]) & ~torch.eye(len(t), dtype=torch.bool, device=dev)
             loss = F.cross_entropy(logits.masked_fill(same, -1e9), torch.arange(len(t), device=dev))
