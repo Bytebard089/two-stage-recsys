@@ -1,0 +1,28 @@
+{
+  "valid_rows": 2348250,
+  "valid_positive_rate": 0.002076865751091238,
+  "best_iteration": 36,
+  "gain_importance": {
+    "pop_180d": 8411.3,
+    "text_sim": 7510.3,
+    "tt_rank": 6574.1,
+    "price": 6323.5,
+    "als_score": 5857.7,
+    "age_days": 5308.4,
+    "price_ratio": 5186.2,
+    "tt_score": 5009.7,
+    "history_len": 3282.5,
+    "store_share": 2944.4,
+    "pop_all": 2420.2,
+    "pop_30d": 2275.5,
+    "category_share": 1987.8,
+    "is_new": 0.0
+  },
+  "ablation_iterations": {
+    "retrieval": 18,
+    "text similarity": 10,
+    "co-purchase (ALS)": 66,
+    "popularity and age": 45,
+    "shopper and game context": 40
+  }
+}
