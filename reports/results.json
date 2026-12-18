@@ -1,0 +1,247 @@
+{
+  "n_shoppers": 13963,
+  "n_purchases": 43249,
+  "share_purchases_new_games": 0.4295590649494786,
+  "catalogue_size": 25612,
+  "candidates_per_shopper": 150,
+  "candidate_recall@150": 0.14064588379187132,
+  "bootstrap": {
+    "ndcg@10": {
+      "Popularity": {
+        "mean": 0.01141507409535123,
+        "low": 0.010424044962560202,
+        "high": 0.012472030717284267
+      },
+      "Text similarity": {
+        "mean": 0.006141176702216647,
+        "low": 0.005393347709746785,
+        "high": 0.006962190618164491
+      },
+      "ALS": {
+        "mean": 0.00914860631029394,
+        "low": 0.008230241531544173,
+        "high": 0.010223694488424447
+      },
+      "Two-tower": {
+        "mean": 0.012996023576942494,
+        "low": 0.011840340526120858,
+        "high": 0.01423786161016944
+      },
+      "Two-stage (two-tower + ranker)": {
+        "mean": 0.02566361760527748,
+        "low": 0.02401049416812482,
+        "high": 0.02740648731938092
+      },
+      "_pairwise": {
+        "Popularity": {
+          "Text similarity": 1.0,
+          "ALS": 0.998,
+          "Two-tower": 0.016,
+          "Two-stage (two-tower + ranker)": 0.0
+        },
+        "Text similarity": {
+          "Popularity": 0.0,
+          "ALS": 0.0,
+          "Two-tower": 0.0,
+          "Two-stage (two-tower + ranker)": 0.0
+        },
+        "ALS": {
+          "Popularity": 0.002,
+          "Text similarity": 1.0,
+          "Two-tower": 0.0,
+          "Two-stage (two-tower + ranker)": 0.0
+        },
+        "Two-tower": {
+          "Popularity": 0.984,
+          "Text similarity": 1.0,
+          "ALS": 1.0,
+          "Two-stage (two-tower + ranker)": 0.0
+        },
+        "Two-stage (two-tower + ranker)": {
+          "Popularity": 1.0,
+          "Text similarity": 1.0,
+          "ALS": 1.0,
+          "Two-tower": 1.0
+        }
+      }
+    },
+    "recall@50": {
+      "Popularity": {
+        "mean": 0.0693845695272849,
+        "low": 0.06580182209767658,
+        "high": 0.07306834788999167
+      },
+      "Text similarity": {
+        "mean": 0.031078966076869954,
+        "low": 0.028901006065352258,
+        "high": 0.033461997281820276
+      },
+      "ALS": {
+        "mean": 0.03856539721441698,
+        "low": 0.03597005663307686,
+        "high": 0.04100280157229401
+      },
+      "Two-tower": {
+        "mean": 0.0628141555592149,
+        "low": 0.0594037662877816,
+        "high": 0.0663965494611602
+      },
+      "Two-stage (two-tower + ranker)": {
+        "mean": 0.10016149053401165,
+        "low": 0.09599819344257901,
+        "high": 0.10433196767776737
+      },
+      "_pairwise": {
+        "Popularity": {
+          "Text similarity": 1.0,
+          "ALS": 1.0,
+          "Two-tower": 1.0,
+          "Two-stage (two-tower + ranker)": 0.0
+        },
+        "Text similarity": {
+          "Popularity": 0.0,
+          "ALS": 0.0,
+          "Two-tower": 0.0,
+          "Two-stage (two-tower + ranker)": 0.0
+        },
+        "ALS": {
+          "Popularity": 0.0,
+          "Text similarity": 1.0,
+          "Two-tower": 0.0,
+          "Two-stage (two-tower + ranker)": 0.0
+        },
+        "Two-tower": {
+          "Popularity": 0.0,
+          "Text similarity": 1.0,
+          "ALS": 1.0,
+          "Two-stage (two-tower + ranker)": 0.0
+        },
+        "Two-stage (two-tower + ranker)": {
+          "Popularity": 1.0,
+          "Text similarity": 1.0,
+          "ALS": 1.0,
+          "Two-tower": 1.0
+        }
+      }
+    },
+    "recall@10": {
+      "Popularity": {
+        "mean": 0.021338789673425677,
+        "low": 0.019383498106359254,
+        "high": 0.0232679205393684
+      },
+      "Text similarity": {
+        "mean": 0.009491731645287889,
+        "low": 0.008374990321017047,
+        "high": 0.010898867722739382
+      },
+      "ALS": {
+        "mean": 0.013559066390454465,
+        "low": 0.01218174019284394,
+        "high": 0.015051135154988885
+      },
+      "Two-tower": {
+        "mean": 0.020816617907518858,
+        "low": 0.019034831849676238,
+        "high": 0.022833971661828777
+      },
+      "Two-stage (two-tower + ranker)": {
+        "mean": 0.03983962399613912,
+        "low": 0.037140529625426286,
+        "high": 0.04255145528545795
+      },
+      "_pairwise": {
+        "Popularity": {
+          "Text similarity": 1.0,
+          "ALS": 1.0,
+          "Two-tower": 0.652,
+          "Two-stage (two-tower + ranker)": 0.0
+        },
+        "Text similarity": {
+          "Popularity": 0.0,
+          "ALS": 0.0,
+          "Two-tower": 0.0,
+          "Two-stage (two-tower + ranker)": 0.0
+        },
+        "ALS": {
+          "Popularity": 0.0,
+          "Text similarity": 1.0,
+          "Two-tower": 0.0,
+          "Two-stage (two-tower + ranker)": 0.0
+        },
+        "Two-tower": {
+          "Popularity": 0.348,
+          "Text similarity": 1.0,
+          "ALS": 1.0,
+          "Two-stage (two-tower + ranker)": 0.0
+        },
+        "Two-stage (two-tower + ranker)": {
+          "Popularity": 1.0,
+          "Text similarity": 1.0,
+          "ALS": 1.0,
+          "Two-tower": 1.0
+        }
+      }
+    }
+  },
+  "by_game_age": {
+    "Popularity": {
+      "new_games_recall@50": 0.0,
+      "existing_games_recall@50": 0.09572541267069402
+    },
+    "Text similarity": {
+      "new_games_recall@50": 0.021028840353487614,
+      "existing_games_recall@50": 0.03529260327727332
+    },
+    "ALS": {
+      "new_games_recall@50": 0.0,
+      "existing_games_recall@50": 0.05445199977252265
+    },
+    "Two-tower": {
+      "new_games_recall@50": 0.023564567171513985,
+      "existing_games_recall@50": 0.074271244979025
+    },
+    "Two-stage (two-tower + ranker)": {
+      "new_games_recall@50": 0.03156826746706354,
+      "existing_games_recall@50": 0.12241639389814621
+    }
+  },
+  "ablation": {
+    "retrieval": {
+      "ndcg@10": 0.023358825301677894,
+      "change": -0.0023047923035995864
+    },
+    "text similarity": {
+      "ndcg@10": 0.022117990347346406,
+      "change": -0.003545627257931075
+    },
+    "co-purchase (ALS)": {
+      "ndcg@10": 0.024769010083673722,
+      "change": -0.0008946075216037588
+    },
+    "popularity and age": {
+      "ndcg@10": 0.019052527025179854,
+      "change": -0.006611090580097626
+    },
+    "shopper and game context": {
+      "ndcg@10": 0.02424589216059531,
+      "change": -0.0014177254446821712
+    }
+  },
+  "gain_importance": {
+    "pop_180d": 8411.3,
+    "text_sim": 7510.3,
+    "tt_rank": 6574.1,
+    "price": 6323.5,
+    "als_score": 5857.7,
+    "age_days": 5308.4,
+    "price_ratio": 5186.2,
+    "tt_score": 5009.7,
+    "history_len": 3282.5,
+    "store_share": 2944.4,
+    "pop_all": 2420.2,
+    "pop_30d": 2275.5,
+    "category_share": 1987.8,
+    "is_new": 0.0
+  }
+}
