@@ -1,0 +1,40 @@
+<section class="rs-shop" id="rs-shop" aria-label="Recommendation demo">
+  <p class="rs-label">Try it</p>
+  <h2>What would a real shopper be shown?</h2>
+  <p class="rs-shop-intro">Picture Amazon's whole video-game shop as one long wall of shelves. The shelves below hold
+    360 products picked at random from it; hover a box to read it. Then step through real shoppers from the test year
+    and watch the two steps fill their display stand.</p>
+  <div class="rs-controls">
+    <span class="rs-which" id="rs-which">Shopper 1 of 60</span>
+    <button type="button" class="rs-btn" id="rs-prev">Previous</button>
+    <button type="button" class="rs-btn rs-btn-primary" id="rs-next">Next shopper</button>
+    <label class="rs-check"><input type="checkbox" id="rs-hits"><span>Only shoppers who later bought something on
+      their stand (<span id="rs-hit-count">6</span>&nbsp;of&nbsp;60)</span></label>
+  </div>
+  <div class="rs-store">
+    <canvas id="rs-wall" role="img" aria-label="Shelves of products; step 1 pulls 150 of them into a cart, and the 10 that step 2 picks light up teal"></canvas>
+    <div class="rs-tip" id="rs-tip" aria-hidden="true"></div>
+  </div>
+  <ol class="rs-steps">
+    <li><b>The shopper</b><span id="rs-hist-line"></span></li>
+    <li><b>Step 1</b>pulls <strong>150 likely products</strong> into the cart in a fraction of a second: the 100 that
+      best match this shopper's taste, and the 50 bestsellers of the last six months.</li>
+    <li><b>Step 2</b>ranks the cart with a second model and puts <strong>the best 10</strong> on the stand.
+      <span id="rs-src-line"></span></li>
+  </ol>
+  <div class="rs-floor">
+    <aside class="rs-receipt" id="rs-receipt" aria-label="What this shopper bought before">
+      <h3>Receipt</h3>
+      <p class="rs-receipt-note" id="rs-hist-note"></p>
+      <ol id="rs-history"></ol>
+    </aside>
+    <div class="rs-stand-wrap">
+      <div class="rs-spot" aria-hidden="true"></div>
+      <div class="rs-motes" id="rs-motes" aria-hidden="true"></div>
+      <h3>On display for this shopper</h3>
+      <p class="rs-stand-note">The card under each box gives the two pieces of evidence that pushed it up the ranking
+        most. A <b>They bought it</b> sticker means the shopper really bought it in the following year.</p>
+      <ol class="rs-stand" id="rs-stand" aria-live="polite"></ol>
+    </div>
+  </div>
+</section>

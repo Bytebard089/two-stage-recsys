@@ -1,0 +1,2 @@
+# The demo only reads app/demo_data.json, so the hosted app needs just Streamlit.
+streamlit>=1.67
